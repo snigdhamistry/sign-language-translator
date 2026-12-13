@@ -1,0 +1,15 @@
+
+# Computer Vision
+opencv-python
+mediapipe
+
+# Data Processing
+numpy
+pandas
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Data Visualization
+matplotlib
