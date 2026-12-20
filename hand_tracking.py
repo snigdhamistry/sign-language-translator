@@ -8,7 +8,9 @@ mp_drawing_styles = mp.solutions.drawing_styles
 
 # Open default webcam (0)
 cap = cv2.VideoCapture(0)
-
+# Check if the webcam was initialized successfully
+if not cap.isOpened():
+    raise RuntimeError("Could not open webcam. Check camera connection or index.")
 with mp_hands.Hands(
     static_image_mode=False,
     max_num_hands=2,
