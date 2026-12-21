@@ -1,14 +1,12 @@
 import cv2
 import mediapipe as mp
 
-# Initialize MediaPipe Hands and drawing helpers
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 mp_drawing_styles = mp.solutions.drawing_styles
 
-# Open default webcam (0)
 cap = cv2.VideoCapture(0)
-# Check if the webcam was initialized successfully
+
 if not cap.isOpened():
     raise RuntimeError("Could not open webcam. Check camera connection or index.")
 with mp_hands.Hands(
@@ -23,10 +21,8 @@ with mp_hands.Hands(
             print("Could not read from webcam.")
             break
 
-        # Mirror the frame for natural movement
         frame = cv2.flip(frame, 1)
 
-        # OpenCV uses BGR, MediaPipe expects RGB
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         results = hands.process(rgb_frame)
 
